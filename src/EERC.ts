@@ -664,6 +664,8 @@ export class EERC {
         destination: string,
         tokenId: bigint,
         nonce: bigint,
+        denominationIndex: bigint,
+        batchWindowIndex: bigint,
         encryptedBalance: bigint[],
         decryptedBalance: bigint,
         auditorPublicKey: bigint[]
@@ -764,7 +766,7 @@ export class EERC {
                 abi: this.encryptedErcAbi,
                 address: this.contractAddress as `0x${string}`,
                 functionName: "submitWithdrawIntent",
-                args: [tokenId, proof, userBalancePCT, intentMetadata],
+                args: [tokenId, denominationIndex, batchWindowIndex, proof, userBalancePCT, intentMetadata],
             });
 
             return {
@@ -777,6 +779,26 @@ export class EERC {
         } catch (e) {
             throw new Error(e as string);
         }
+    }
+
+    async getDenominations(tokenId: bigint): Promise<bigint[]> {
+        const result = await this.client.readContract({
+            abi: this.encryptedErcAbi,
+            address: this.contractAddress as `0x${string}`,
+            functionName: "getDenominations",
+            args: [tokenId],
+        });
+        return result as bigint[];
+    }
+
+    async getBatchWindows(): Promise<bigint[]> {
+        const result = await this.client.readContract({
+            abi: this.encryptedErcAbi,
+            address: this.contractAddress as `0x${string}`,
+            functionName: "getBatchWindows",
+            args: [],
+        });
+        return result as bigint[];
     }
 
     /**
@@ -1551,6 +1573,28 @@ export class EERC {
                         ...input.AuditorPCTAuthKey.map(String),
                         String(input.AuditorPCTNonce),
                         String(input.ValueToWithdraw),
+                    ],
+                };
+            case "WITHDRAW_INTENT":
+                return {
+                    privateInputs: [
+                        String(input.SenderPrivateKey),
+                        String(input.SenderBalance),
+                        String(input.AuditorPCTRandom),
+                        String(input.ValueToWithdraw),
+                        String(input.Destination),
+                        String(input.TokenId),
+                        String(input.Nonce),
+                    ],
+                    publicInputs: [
+                        ...input.SenderPublicKey.map(String),
+                        ...input.SenderBalanceC1.map(String),
+                        ...input.SenderBalanceC2.map(String),
+                        ...input.AuditorPublicKey.map(String),
+                        ...input.AuditorPCT.map(String),
+                        ...input.AuditorPCTAuthKey.map(String),
+                        String(input.AuditorPCTNonce),
+                        String(input.IntentHash),
                     ],
                 };
             case "TRANSFER":

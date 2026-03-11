@@ -1288,6 +1288,16 @@ export const ENCRYPTED_ERC_ABI = [
                 type: "uint256",
             },
             {
+                internalType: "uint256",
+                name: "denominationIndex",
+                type: "uint256",
+            },
+            {
+                internalType: "uint256",
+                name: "batchWindowIndex",
+                type: "uint256",
+            },
+            {
                 components: [
                     {
                         components: [
@@ -1340,6 +1350,160 @@ export const ENCRYPTED_ERC_ABI = [
                 type: "bytes32",
             },
         ],
+        stateMutability: "nonpayable",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "bytes32",
+                name: "intentHash",
+                type: "bytes32",
+            },
+            {
+                internalType: "uint256",
+                name: "tokenId",
+                type: "uint256",
+            },
+            {
+                internalType: "address",
+                name: "destination",
+                type: "address",
+            },
+            {
+                internalType: "uint256",
+                name: "amount",
+                type: "uint256",
+            },
+            {
+                internalType: "uint256",
+                name: "nonce",
+                type: "uint256",
+            },
+            {
+                components: [
+                    {
+                        components: [
+                            {
+                                internalType: "uint256[2]",
+                                name: "a",
+                                type: "uint256[2]",
+                            },
+                            {
+                                internalType: "uint256[2][2]",
+                                name: "b",
+                                type: "uint256[2][2]",
+                            },
+                            {
+                                internalType: "uint256[2]",
+                                name: "c",
+                                type: "uint256[2]",
+                            },
+                        ],
+                        internalType: "struct ProofPoints",
+                        name: "proofPoints",
+                        type: "tuple",
+                    },
+                    {
+                        internalType: "uint256[16]",
+                        name: "publicSignals",
+                        type: "uint256[16]",
+                    },
+                ],
+                internalType: "struct WithdrawProof",
+                name: "proof",
+                type: "tuple",
+            },
+            {
+                internalType: "uint256[7]",
+                name: "balancePCT",
+                type: "uint256[7]",
+            },
+            {
+                internalType: "bytes",
+                name: "intentMetadata",
+                type: "bytes",
+            },
+        ],
+        name: "executeWithdrawIntent",
+        outputs: [],
+        stateMutability: "nonpayable",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "bytes32[]",
+                name: "intentHashes",
+                type: "bytes32[]",
+            },
+            {
+                internalType: "uint256[]",
+                name: "tokenIds",
+                type: "uint256[]",
+            },
+            {
+                internalType: "address[]",
+                name: "destinations",
+                type: "address[]",
+            },
+            {
+                internalType: "uint256[]",
+                name: "amounts",
+                type: "uint256[]",
+            },
+            {
+                internalType: "uint256[]",
+                name: "nonces",
+                type: "uint256[]",
+            },
+            {
+                components: [
+                    {
+                        components: [
+                            {
+                                internalType: "uint256[2]",
+                                name: "a",
+                                type: "uint256[2]",
+                            },
+                            {
+                                internalType: "uint256[2][2]",
+                                name: "b",
+                                type: "uint256[2][2]",
+                            },
+                            {
+                                internalType: "uint256[2]",
+                                name: "c",
+                                type: "uint256[2]",
+                            },
+                        ],
+                        internalType: "struct ProofPoints",
+                        name: "proofPoints",
+                        type: "tuple",
+                    },
+                    {
+                        internalType: "uint256[16]",
+                        name: "publicSignals",
+                        type: "uint256[16]",
+                    },
+                ],
+                internalType: "struct WithdrawProof[]",
+                name: "proofs",
+                type: "tuple[]",
+            },
+            {
+                internalType: "uint256[7][]",
+                name: "balancePCTs",
+                type: "uint256[7][]",
+            },
+            {
+                internalType: "bytes[]",
+                name: "intentMetadatas",
+                type: "bytes[]",
+            },
+        ],
+        name: "executeBatchWithdrawIntents",
+        outputs: [],
         stateMutability: "nonpayable",
         type: "function",
     },
@@ -2531,5 +2695,261 @@ export const LEGACY_ENCRYPTED_ERC_ABI = [
         ],
         stateMutability: "view",
         type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "uint256",
+                name: "tokenId",
+                type: "uint256",
+            },
+            {
+                internalType: "uint256[]",
+                name: "amounts",
+                type: "uint256[]",
+            },
+        ],
+        name: "setDenominations",
+        outputs: [],
+        stateMutability: "nonpayable",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "uint256[]",
+                name: "windows",
+                type: "uint256[]",
+            },
+        ],
+        name: "setBatchWindows",
+        outputs: [],
+        stateMutability: "nonpayable",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "uint256",
+                name: "tokenId",
+                type: "uint256",
+            },
+        ],
+        name: "getDenominations",
+        outputs: [
+            {
+                internalType: "uint256[]",
+                name: "",
+                type: "uint256[]",
+            },
+        ],
+        stateMutability: "view",
+        type: "function",
+    },
+    {
+        inputs: [],
+        name: "getBatchWindows",
+        outputs: [
+            {
+                internalType: "uint256[]",
+                name: "",
+                type: "uint256[]",
+            },
+        ],
+        stateMutability: "view",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "uint256",
+                name: "",
+                type: "uint256",
+            },
+        ],
+        name: "validBatchWindows",
+        outputs: [
+            {
+                internalType: "uint256",
+                name: "",
+                type: "uint256",
+            },
+        ],
+        stateMutability: "view",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
+                internalType: "uint256",
+                name: "",
+                type: "uint256",
+            },
+            {
+                internalType: "uint256",
+                name: "",
+                type: "uint256",
+            },
+        ],
+        name: "validDenominations",
+        outputs: [
+            {
+                internalType: "uint256",
+                name: "",
+                type: "uint256",
+            },
+        ],
+        stateMutability: "view",
+        type: "function",
+    },
+    {
+        anonymous: false,
+        inputs: [
+            {
+                indexed: true,
+                internalType: "bytes32",
+                name: "intentHash",
+                type: "bytes32",
+            },
+            {
+                indexed: true,
+                internalType: "address",
+                name: "user",
+                type: "address",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "intentId",
+                type: "uint256",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "denominationIndex",
+                type: "uint256",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "batchWindowSeconds",
+                type: "uint256",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "timestamp",
+                type: "uint256",
+            },
+        ],
+        name: "WithdrawIntentSubmitted",
+        type: "event",
+    },
+    {
+        anonymous: false,
+        inputs: [
+            {
+                indexed: true,
+                internalType: "bytes32",
+                name: "intentHash",
+                type: "bytes32",
+            },
+            {
+                indexed: true,
+                internalType: "address",
+                name: "executor",
+                type: "address",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "timestamp",
+                type: "uint256",
+            },
+        ],
+        name: "WithdrawIntentExecuted",
+        type: "event",
+    },
+    {
+        anonymous: false,
+        inputs: [
+            {
+                indexed: true,
+                internalType: "address",
+                name: "executor",
+                type: "address",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "intentCount",
+                type: "uint256",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "timestamp",
+                type: "uint256",
+            },
+        ],
+        name: "BatchWithdrawIntentsExecuted",
+        type: "event",
+    },
+    {
+        anonymous: false,
+        inputs: [
+            {
+                indexed: true,
+                internalType: "bytes32",
+                name: "intentHash",
+                type: "bytes32",
+            },
+            {
+                indexed: true,
+                internalType: "address",
+                name: "user",
+                type: "address",
+            },
+            {
+                indexed: false,
+                internalType: "uint256",
+                name: "timestamp",
+                type: "uint256",
+            },
+        ],
+        name: "WithdrawIntentCancelled",
+        type: "event",
+    },
+    {
+        anonymous: false,
+        inputs: [
+            {
+                indexed: true,
+                internalType: "uint256",
+                name: "tokenId",
+                type: "uint256",
+            },
+            {
+                indexed: false,
+                internalType: "uint256[]",
+                name: "amounts",
+                type: "uint256[]",
+            },
+        ],
+        name: "DenominationsSet",
+        type: "event",
+    },
+    {
+        anonymous: false,
+        inputs: [
+            {
+                indexed: false,
+                internalType: "uint256[]",
+                name: "windowsInSeconds",
+                type: "uint256[]",
+            },
+        ],
+        name: "BatchWindowsSet",
+        type: "event",
     },
 ];
