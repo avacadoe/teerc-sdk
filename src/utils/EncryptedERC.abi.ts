@@ -2699,6 +2699,24 @@ export const LEGACY_ENCRYPTED_ERC_ABI = [
     {
         inputs: [
             {
+                internalType: "address",
+                name: "auditorAddress",
+                type: "address",
+            },
+            {
+                internalType: "uint256[2]",
+                name: "publicKey",
+                type: "uint256[2]",
+            },
+        ],
+        name: "setAuditorKey",
+        outputs: [],
+        stateMutability: "nonpayable",
+        type: "function",
+    },
+    {
+        inputs: [
+            {
                 internalType: "uint256",
                 name: "tokenId",
                 type: "uint256",
